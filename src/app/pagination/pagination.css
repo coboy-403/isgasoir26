@@ -1,0 +1,72 @@
+.pagination-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.nav-buttons button {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-buttons button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.nav-buttons button.btn-submit {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.nav-buttons button.btn-submit:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.nav-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pager-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pager-btn {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pager-btn.answered {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.pager-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}

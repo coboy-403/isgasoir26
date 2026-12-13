@@ -1,0 +1,28 @@
+.question-box {
+  margin-bottom: 1.25rem;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.question-text {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: #0f172a;
+}

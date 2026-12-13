@@ -1,0 +1,13 @@
+<div class="options-list">
+  @for (opt of options; track opt.id + '-' + $index; let i = $index) {
+    <button
+      type="button"
+      class="option-btn"
+      [class.selected]="selectedOptionId === opt.id"
+      (click)="onSelect(opt)"
+    >
+      <span class="opt-letter">{{ ['A', 'B', 'C', 'D'][i] ?? (i + 1) }}</span>
+      <span class="opt-label">{{ opt.name }}</span>
+    </button>
+  }
+</div>

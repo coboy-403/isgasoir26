@@ -1,0 +1,48 @@
+<div class="pagination-wrapper">
+  <div class="nav-buttons">
+    @if (allowBack) {
+      <button
+        type="button"
+        [disabled]="isFirst"
+        (click)="previous.emit()"
+      >
+        Précédent
+      </button>
+    }
+
+    @if (!isLast) {
+      <button
+        type="button"
+        [disabled]="!canGoNext"
+        (click)="next.emit()"
+      >
+        Suivant
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="btn-submit"
+        [disabled]="!canGoNext"
+        (click)="submit.emit()"
+      >
+        Valider le quiz
+      </button>
+    }
+  </div>
+
+  @if (showPager) {
+    <div class="pager-dots">
+      @for (qId of questionIds; track qId; let idx = $index) {
+        <button
+          type="button"
+          class="pager-btn"
+          [class.active]="idx === currentIndex"
+          [class.answered]="answeredIds.has(qId)"
+          (click)="goTo.emit(idx)"
+        >
+          {{ idx + 1 }}
+        </button>
+      }
+    </div>
+  }
+</div>

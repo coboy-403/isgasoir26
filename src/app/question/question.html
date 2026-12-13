@@ -1,0 +1,14 @@
+<div class="question-box">
+  <div class="question-header">
+    <span>Question {{ questionNumber }} / {{ totalQuestions }}</span>
+    <span class="badge">{{ question.questionType.name }}</span>
+  </div>
+
+  <h2 class="question-text">{{ question.name }}</h2>
+
+  <app-option
+    [options]="question.options"
+    [selectedOptionId]="selectedOptionId"
+    (optionSelected)="answerSelected.emit($event)"
+  />
+</div>

@@ -1,0 +1,61 @@
+<section class="quiz-page">
+  <header class="quiz-header">
+    <div>
+      <h1>{{ quiz.name }}</h1>
+      <p class="quiz-desc">{{ quiz.description }}</p>
+    </div>
+
+    @if (quiz.config.showClock && !isSubmitted) {
+      <div class="clock-box">
+        Temps restant : <strong>{{ formattedClock }}</strong>
+      </div>
+    }
+  </header>
+
+  @if (!isSubmitted) {
+    <app-question
+      [question]="currentQuestion"
+      [questionNumber]="currentIndex + 1"
+      [totalQuestions]="questions.length"
+      [selectedOptionId]="currentSelectedOptionId"
+      (answerSelected)="onSelectOption($event)"
+    />
+
+    <app-pagination
+      [currentIndex]="currentIndex"
+      [totalQuestions]="questions.length"
+      [allowBack]="quiz.config.allowBack"
+      [showPager]="quiz.config.showPager"
+      [canGoNext]="canGoNext"
+      [answeredIds]="answeredIdsSet"
+      [questionIds]="questionIds"
+      (previous)="goPrevious()"
+      (next)="goNext()"
+      (goTo)="goToQuestion($event)"
+      (submit)="submitQuiz()"
+    />
+  } @else {
+    <div class="result-panel">
+      <h2>Résultats — {{ quiz.name }}</h2>
+      <p class="score-text">
+        Score : <strong>{{ score }} / {{ questions.length }}</strong>
+      </p>
+
+      @if (quiz.config.allowReview) {
+        <div class="review-list">
+          @for (q of questions; track q.id; let i = $index) {
+            <div class="review-card" [class.ok]="isQuestionCorrect(q)" [class.ko]="!isQuestionCorrect(q)">
+              <p class="q-title"><strong>Q{{ i + 1 }}.</strong> {{ q.name }}</p>
+              <p>Ta réponse : <strong>{{ getUserAnswerLabel(q) }}</strong></p>
+              <p>Bonne réponse : <strong>{{ getCorrectAnswerLabel(q) }}</strong></p>
+            </div>
+          }
+        </div>
+      }
+
+      <button type="button" class="btn-restart" (click)="initQuiz()">
+        Recommencer le quiz
+      </button>
+    </div>
+  }
+</section>
